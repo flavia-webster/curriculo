@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flávia Webster — Currículo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --accent-light: #ff6b81;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --border: #e9ecef;
+            --gradient-1: #667eea;
+            --gradient-2: #764ba2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header Hero */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, #0f3460 100%);
+            color: white;
+            padding: 60px 50px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(233,69,96,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(102,126,234,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(233,69,96,0.2);
+            border: 1px solid rgba(233,69,96,0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #ff8a9b;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.85);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        /* Summary */
+        .summary-section {
+            padding: 35px 50px;
+            background: linear-gradient(to right, #fafbfc, #f0f4f8);
+            border-left: 4px solid var(--accent);
+            margin: 0 50px;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+            top: -20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .summary-text {
+            font-size: 0.95rem;
+            color: var(--text);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px 50px 50px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        /* Experience Cards */
+        .exp-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--gradient-1), var(--gradient-2));
+            border-radius: 14px 0 0 14px;
+        }
+
+        .exp-card:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+            border-color: #d0d7de;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .exp-role {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .exp-company {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .exp-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .exp-date {
+            background: #f0f4ff;
+            color: var(--gradient-1);
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .exp-location {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .exp-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 12px;
+        }
+
+        .exp-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .exp-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .project-card {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 6px 25px rgba(0,0,0,0.07);
+            transform: translateY(-3px);
+            border-color: var(--gradient-1);
+        }
+
+        .project-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .project-org {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .project-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 18px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-cat-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text);
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .skill-tag:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Education & Certs */
+        .edu-card {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 18px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--gradient-1);
+        }
+
+        .edu-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .edu-title {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .edu-sub {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .edu-year {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* Certifications */
+        .cert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: linear-gradient(to right, #f8f9fa, #ffffff);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .cert-badge {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .cert-text {
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .cert-year {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-left: auto;
+            font-weight: 500;
+        }
+
+        /* Languages */
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .lang-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            border-radius: 12px;
+            border: 1px solid rgba(102,126,234,0.2);
+        }
+
+        .lang-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .lang-level {
+            background: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gradient-1);
+            border: 1px solid rgba(102,126,234,0.2);
+        }
+
+        /* Footer accent */
+        .footer-accent {
+            height: 6px;
+            background: linear-gradient(90deg, var(--gradient-1), var(--accent), var(--gradient-2));
+        }
+
+        /* Print styles */
+        @media print {
+            body { background: white; }
+            .page { box-shadow: none; margin: 0; max-width: 100%; }
+            .exp-card:hover, .project-card:hover { transform: none; box-shadow: none; }
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 40px 25px 35px; }
+            .name { font-size: 2.2rem; }
+            .summary-section { margin: 0 25px; padding: 25px; }
+            .main-content { padding: 20px 25px 40px; }
+            .contact-bar { flex-direction: column; gap: 10px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-container { grid-template-columns: 1fr; }
+            .lang-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="name">Flávia Webster</h1>
+                <div class="title-badge">
+                    <span>◆</span>
+                    Desenvolvedora · Inteligência de Negócios · Gestão de Projetos
+                </div>
+                <div class="contact-bar">
+                    <div class="contact-item">
+                        <div class="contact-icon">✉</div>
+                        <span>flaviawebster.fcw@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">☎</div>
+                        <span>+55 51 99504-7869</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">in</div>
+                        <span>linkedin.com/in/flavia-carpes-webster</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary -->
+        <div class="summary-section">
+            <p class="summary-text">
+                Desenvolvedora e gestora de projetos orientada a dados, com experiência em backend, automação, dashboards, infraestrutura e entrega de soluções escaláveis. Atuação em equipes enxutas e multidisciplinares, com forte capacidade de comunicação entre áreas técnicas e de negócio, priorização estratégica e foco em resultados consistentes. Experiência consolidada em projetos de BI, DevOps, integrações e gestão de fluxo de entrega com metodologias ágeis.
+            </p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+
+            <!-- Experience -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">💼</div>
+                    <h2 class="section-title">Experiência Profissional</h2>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Technical Program Manager</div>
+                            <div class="exp-company">Colbiz.SV</div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-date">fev 2026 — mai 2026 · 4 meses</span>
+                            <span class="exp-location">📍 Porto Alegre, RS · Presencial</span>
+                        </div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Gestão de projetos e fluxo de entrega com foco em soluções robustas, escaláveis e sustentáveis.</li>
+                        <li>Aplicação de inteligência artificial e inteligência de negócios (BI) para otimização de processos.</li>
+                        <li>Liderança de equipes técnicas e alinhamento entre produto, tecnologia e objetivos estratégicos.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Desenvolvedora</div>
+                            <div class="exp-company">SV Digital Connections</div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-date">out 2025 — mai 2026 · 8 meses</span>
+                            <span class="exp-location">📍 Porto Alegre, RS · Remoto</span>
+                        </div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Desenvolvimento full-stack com foco em eficiência, colaboração e entrega de soluções práticas.</li>
+                        <li>Atuação em DevOps, compliance, integrações e gestão de projetos com Node.js e PHP.</li>
+                        <li>Coordenação de pipelines de entrega e integração de sistemas com múltiplas plataformas.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Desenvolvedora Autônoma</div>
+                            <div class="exp-company">Autônoma</div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-date">2025 — Atual</span>
+                            <span class="exp-location">📍 Brasil · Remoto</span>
+                        </div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Desenvolvimento de soluções personalizadas em BI, automação e sistemas internos.</li>
+                        <li>Criação de dashboards, pipelines de dados e integrações com múltiplas fontes.</li>
+                        <li>Suporte à tomada de decisão de clientes por meio de insights acionáveis.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Líder Técnica Backend & Infraestrutura</div>
+                            <div class="exp-company">Revforce</div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-date">2024 — 2025</span>
+                            <span class="exp-location">📍 Porto Alegre, RS</span>
+                        </div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Coordenação de projetos fullstack em equipe enxuta, priorizando backend e arquitetura de dados.</li>
+                        <li>Estruturação de pipelines CI/CD e infraestrutura como código com Terraform e Azure.</li>
+                        <li>Garantia de alinhamento entre produto, dados e infraestrutura para entregas consistentes.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Residência em Infraestrutura de Sistemas</div>
+                            <div class="exp-company">PUCRS + Dell</div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-date">2024 · 5 meses</span>
+                            <span class="exp-location">📍 Porto Alegre, RS</span>
+                        </div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Programa intensivo em provisionamento, automação e segurança de dados.</li>
+                        <li>Administração Linux, hardening de servidores e boas práticas de infraestrutura.</li>
+                        <li>Exercícios práticos em análise forense e segurança ofensiva em laboratórios controlados.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Analista de Dados / Auxiliar Administrativo</div>
+                            <div class="exp-company">Sabemi (Seguros)</div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-date">2023</span>
+                            <span class="exp-location">📍 Porto Alegre, RS</span>
+                        </div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Criação de dashboards e relatórios para monitoramento de indicadores.</li>
+                        <li>Suporte a rotinas administrativas e financeiras.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Estágio em Análise de Dados</div>
+                            <div class="exp-company">PUCRS — Comunidade Dell & Tecna</div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-date">2021 — 2023</span>
+                            <span class="exp-location">📍 Porto Alegre, RS</span>
+                        </div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Desenvolvimento de dashboards e automação de relatórios.</li>
+                        <li>Tratamento de dados para análises de engajamento e performance.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Bolsista de Pesquisa — Simulador de Desastres Naturais</div>
+                            <div class="exp-company">PUCRS</div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-date">2020 — 2021</span>
+                            <span class="exp-location">📍 Porto Alegre, RS</span>
+                        </div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Simulação multiagente em Python para planejamento de resposta a desastres.</li>
+                        <li>Aplicação de algoritmos geoespaciais para otimização de recursos.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Projects -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">🚀</div>
+                    <h2 class="section-title">Projetos Relevantes</h2>
+                </div>
+
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-name">Nubo — Marketplace de Dados</div>
+                        <div class="project-org">AGES IV · PUCRS · 2024–2025</div>
+                        <div class="project-desc">Liderança do backend e modelagem de dados em equipe enxuta. Arquitetura escalável com FastAPI e MongoDB, integração de datasets.</div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-name">Revforce — Plataforma de Analytics</div>
+                        <div class="project-org">Revforce · Porto Alegre, RS</div>
+                        <div class="project-desc">Automação de análise de dados de Ads e CRMs. Dashboards dinâmicos e módulos de IA integrados a fluxos de negócio.</div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-name">HoorTech — Tradução de Libras em Tempo Real</div>
+                        <div class="project-org">AGES III · PUCRS · 2023</div>
+                        <div class="project-desc">Desenvolvimento backend com Flask e TensorFlow para leitura de sinais em tempo real. Otimização de algoritmos para melhoria de performance.</div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-name">SIRE — Sistema de Reuniões</div>
+                        <div class="project-org">AGES II · PUCRS · 2023</div>
+                        <div class="project-desc">Desenvolvimento fullstack com Node.js e React. Dashboards analíticos e modais dinâmicos para gestão de reuniões.</div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-name">Free From Club — App para Restrições Alimentares</div>
+                        <div class="project-org">AGES I · PUCRS · 2022</div>
+                        <div class="project-desc">App mobile em React Native e Spring Boot com filtros dinâmicos e geolocalização.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">⚡</div>
+                    <h2 class="section-title">Habilidades Técnicas</h2>
+                </div>
+
+                <div class="skills-container">
+                    <div class="skill-category">
+                        <div class="skill-cat-title">💻 Linguagens</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">PHP</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">Java</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-cat-title">🔧 Tecnologias</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">FastAPI</span>
+                            <span class="skill-tag">Flask</span>
+                            <span class="skill-tag">Terraform</span>
+                            <span class="skill-tag">Azure</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Ansible</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Power BI</span>
+                            <span class="skill-tag">Tableau</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-cat-title">🗄️ Bancos de Dados</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">SQLite</span>
+                            <span class="skill-tag">MongoDB</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-cat-title">📋 Metodologias</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Agile (Scrum)</span>
+                            <span class="skill-tag">Kanban</span>
+                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag">pytest</span>
+                            <span class="skill-tag">JUnit</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-cat-title">🤖 IA & Dados</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">Pipelines de Dados</span>
+                            <span class="skill-tag">BI</span>
+                            <span class="skill-tag">Automação de Relatórios</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">🎓</div>
+                    <h2 class="section-title">Formação Acadêmica</h2>
+                </div>
+
+                <div class="edu-card">
+                    <div class="edu-icon">🎓</div>
+                    <div>
+                        <div class="edu-title">Bacharelado em Engenharia de Software</div>
+                        <div class="edu-sub">PUCRS · Porto Alegre, RS</div>
+                        <div class="edu-year">2021 — 2026 (conclusão prevista)</div>
+                    </div>
+                </div>
+
+                <div class="edu-card">
+                    <div class="edu-icon">🏗️</div>
+                    <div>
+                        <div class="edu-title">Residência em Infraestrutura de Sistemas</div>
+                        <div class="edu-sub">PUCRS + Dell · Curso intensivo em dados, automação e segurança</div>
+                        <div class="edu-year">2024</div>
+                    </div>
+                </div>
+
+                <div class="edu-card">
+                    <div class="edu-icon">🌍</div>
+                    <div>
+                        <div class="edu-title">Intercâmbio Online — Biotecnologia e Exploração Espacial</div>
+                        <div class="edu-sub">Catholic University of America · Online, EUA</div>
+                        <div class="edu-year">2022</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">🏆</div>
+                    <h2 class="section-title">Certificações</h2>
+                </div>
+
+                <div class="cert-list">
+                    <div class="cert-item">
+                        <div class="cert-badge">✓</div>
+                        <span class="cert-text">Residência em Infraestrutura de Sistemas — PUCRS + Dell</span>
+                        <span class="cert-year">2024</span>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-badge">✓</div>
+                        <span class="cert-text">LGPD, Segurança de Dados e Responsabilidade Digital — PUCRS</span>
+                        <span class="cert-year">2020</span>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-badge">✓</div>
+                        <span class="cert-text">Tecnologia para Negócios — Ciência de Dados, IA e Big Data — PUCRS</span>
+                        <span class="cert-year">2020</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Languages -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">🌐</div>
+                    <h2 class="section-title">Idiomas</h2>
+                </div>
+
+                <div class="lang-grid">
+                    <div class="lang-card">
+                        <span class="lang-name">🇧🇷 Português</span>
+                        <span class="lang-level">Nativo</span>
+                    </div>
+                    <div class="lang-card">
+                        <span class="lang-name">🇺🇸 Inglês</span>
+                        <span class="lang-level">Avançado (C1)</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="footer-accent"></div>
+    </div>
+</body>
+</html>
